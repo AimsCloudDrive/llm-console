@@ -1,0 +1,7 @@
+/target
+/backend/target
+/frontend/node_modules
+/frontend/dist
+/frontend/.vite
+*.log
+.env

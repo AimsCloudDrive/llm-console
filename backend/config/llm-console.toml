@@ -1,0 +1,41 @@
+[server]
+gateway_listen = "127.0.0.1:65500"
+admin_listen = "0.0.0.0:65502"
+upstream = "http://127.0.0.1:65501"
+gateway_url = "http://127.0.0.1:65500"
+web_dir = "/opt/llm-console/web"
+api_key_file = "/home/aims/.config/qwen/api-key.txt"
+
+[mongo]
+uri = "mongodb://127.0.0.1:27017"
+db = "llm_console"
+
+[llama]
+unit = "qwen-server"
+model_name = "qwen-local"
+api_key_file = "/home/aims/.config/qwen/api-key.txt"
+health_interval_ms = 1000
+slot_interval_ms = 1000
+
+[gpu]
+card = "card2"
+name = "Radeon RX 460"
+sysfs_dir = "/sys/class/drm/card2/device"
+hwmon_root = "/sys/class/hwmon"
+sample_interval_ms = 1000
+retention_days = 7
+history_max_points = 600
+
+[audit]
+flush_interval_ms = 2000
+batch_size = 50
+retry_max_seconds = 300
+sent_retention_days = 7
+
+[sso]
+issuer = "https://aims.nevermonarch.cn"
+client_id = "llm-console"
+redirect_uri = "https://llm-console.aims.nevermonarch.cn/auth/callback"
+
+[gateway]
+raw_sse = false
